@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sze Sing Lee — Portfolio</title>
+    <meta name="description" content="Sze Sing Lee — technical project and data product manager, open to new roles in Malaysia. Experience across semiconductors, e-commerce, social media and telecom." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='%23F59E0B'/%3E%3C/svg%3E" />
+    <script>
+      // Apply the saved/system theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#journey">Skip to experience</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="#top" aria-label="Back to top">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name" data-bind="name"></span>
+        </a>
+        <nav class="site-nav" aria-label="Sections">
+          <a href="#journey">Journey</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch colour theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <p class="kicker"><span class="status-dot" aria-hidden="true"></span><span>Based in <span data-bind="location"></span> · <span data-bind="availability"></span></span></p>
+        <h1 id="hero-title" class="hero__title" data-bind="name"></h1>
+        <p class="hero__headline" data-bind="headline"></p>
+        <p class="hero__pitch" data-bind="pitch"></p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#journey">Follow the climb <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--gold" data-bind-href="mailto">Email me</a>
+          <a class="btn btn--ghost btn--lg" data-bind-href="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="stats" id="stats"></dl>
+      </section>
+
+      <section id="journey" class="journey" aria-labelledby="journey-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="journey-title">The climb down</h2>
+            <p class="muted">Newest role at the top. Scroll and he climbs down to where it started. Open any row to see its diorama.</p>
+            <div class="section-head__actions">
+              <button class="btn btn--ghost" type="button" data-action="expand-all">Expand all</button>
+              <button class="btn btn--ghost" type="button" data-action="collapse-all">Collapse all</button>
+            </div>
+          </div>
+
+          <div class="journey__grid">
+            <div class="climb-stage" aria-hidden="true">
+              <div class="climb-stage__view" data-view="climb"></div>
+              <div class="climb-stage__fallback">
+                <span class="climb-stage__fallback-text">3D needs WebGL — the timeline still works.</span>
+              </div>
+            </div>
+            <ol class="roles" id="roles"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="skills wrap" aria-labelledby="skills-title">
+        <h2 id="skills-title">Toolkit</h2>
+        <div class="skills__grid" id="skills-grid"></div>
+      </section>
+
+      <section id="contact" class="contact wrap" aria-labelledby="contact-title">
+        <div class="contact__card">
+          <h2 id="contact-title">Let’s talk</h2>
+          <p class="muted" data-bind="contactNote"></p>
+          <div class="hero__ctas">
+            <a class="btn btn--gold" data-bind-href="mailto">Email <span data-bind="email"></span></a>
+            <a class="btn btn--primary" data-bind-href="linkedin" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p class="muted">© <span id="year"></span> <span data-bind="name"></span> · Built with three.js</p>
+    </footer>
+
+    <canvas class="gl" aria-hidden="true"></canvas>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
